@@ -1,91 +1,67 @@
-# SkinDx – Skin Cancer Detection Web App 🧬
+# SkinDx: Skin Lesion Detection
 
-**SkinDx** is a deep learning–powered web application built with Streamlit to assist in the early detection of skin cancer. It provides both **classification** and **segmentation** of uploaded skin lesion images — helping identify lesion types and highlight affected areas with precision.
+A deep learning web app that analyses photos of skin lesions. A CNN classifies the lesion image with over 98% accuracy, and a U-Net segmentation model outlines the lesion area. Users upload a photo through a simple Streamlit interface and see the result straight away.
 
----
+> **Note:** SkinDx is a learning project, not a medical tool. Its results must not be used for diagnosis or treatment. Anyone worried about a skin lesion should see a doctor or dermatologist.
 
-## 🔍 Features
+## Tech stack
 
-- 🎯 **Skin Lesion Classification**  
-  Predicts the type of lesion using a trained CNN classifier.
+- **Python**
+- **TensorFlow / Keras** for both models
+- **CNN** classifier built on MobileNetV2
+- **U-Net** for lesion segmentation
+- **Streamlit** for the web interface
+- **OpenCV** and **Pillow** for image processing
 
-- 🧠 **Lesion Segmentation**  
-  Locates the exact region of concern on the skin using a UNet-based model.
+## Key features
 
-- 💡 **User-Friendly Interface**  
-  Drag-and-drop image classification directly in your browser via Streamlit.
+- **Classification** into seven lesion types (AKIEC, BCC, BKL, DF, MEL, NV, VASC), with the model's confidence and a short plain-English description of each type.
+- **Segmentation.** The U-Net predicts the lesion area and the app draws its outline in green on the original photo.
+- **Simple interface.** Upload a JPEG or PNG and the results appear on the same page.
+- **Sample images** in `SampleIMG/` to try the app without your own photos.
 
----
+## Screenshots
 
-## 🖼️ How It Works
+| Home | Upload | Results |
+|------|--------|---------|
+| ![Home page](screenshots/Home.png) | ![Upload page](screenshots/UploadImage.png) | ![Classification and segmentation results](screenshots/Results.png) |
 
-1. Launch the app with:
-   ```bash
-   streamlit run Home.py
-   ```
+## Run it locally
 
-2. On the homepage, click **“Classify Image”**
-
-3. Upload a photo of a skin lesion
-
-4. The app will:
-   - Classify the lesion type (e.g., melanoma, benign, etc.)
-   - Display a segmentation mask highlighting the lesion area
-
----
-
-## 🖼️ Screenshots
-
-| Home Page | Upload Image |
-|-----------|---------------|
-| ![](screenshots/Home.png) | ![](screenshots/UploadImage.png) |
-
-| Results (Classification + Segmentation) |
-|-----------------------------------------|
-| ![](screenshots/Results.png) |
-
----
-
-## 📦 Setup Instructions
-
-### 1. Clone the repository
+Tested with **Python 3.11**.
 
 ```bash
-git clone https://github.com/Matiimov/Skin-Cancer-Detection-.git
-cd Skin-Cancer-Detection-
+git clone https://github.com/Matiimov/SkinDX.git
+cd SkinDX
+python3 -m venv .venv
+source .venv/bin/activate
+pip install tensorflow==2.16.2 streamlit==1.60.0 opencv-python-headless pillow numpy gdown
 ```
 
-### 2. Download model weights
+The classifier (`best_model.keras`) is in the repo. The U-Net weights are too large for GitHub, so download them into the project root:
 
-Download `unet.weights.h5` from the link below and place it in the project root folder:
+```bash
+gdown 1LMzNReIhf-i4vA9KyVNMaVz78zgPNk6T -O unet.weights.h5
+```
 
-👉 [Download from Google Drive] (https://drive.google.com/file/d/1LMzNReIhf-i4vA9KyVNMaVz78zgPNk6T/view?usp=sharing)
+(or download `unet.weights.h5` manually from [Google Drive](https://drive.google.com/file/d/1LMzNReIhf-i4vA9KyVNMaVz78zgPNk6T/view?usp=sharing))
 
----
-
-## 🚀 Run the App
+Then start the app:
 
 ```bash
 streamlit run Home.py
 ```
 
-This will open the web app in your default browser.
+It opens in your browser. Click **Classify Image** and upload a photo, or one of the images in `SampleIMG/`.
 
----
+## Project structure
 
-## 📌 Notes
-
-- This app is for **educational and research purposes only**. It is **not approved for medical diagnosis**.
-- Results depend on the quality of input image and training data.
-
----
-
-## 👨‍💻 Author
-
-Developed by [@Matiimov](https://github.com/Matiimov)
-
----
-
-## 📄 License
-
-This project is open-source and licensed under the [MIT License](LICENSE).
+```
+Home.py                    Landing page
+pages/Classify_Image.py    Upload, classification and segmentation
+best_model.keras           Trained CNN classifier
+unet.weights.h5            U-Net weights (download, see above)
+SampleIMG/                 Example lesion images
+screenshots/               Screenshots used in this README
+logo.png                   App logo
+```
